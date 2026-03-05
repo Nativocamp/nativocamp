@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NATIVO CAMP — Trafampulli Trail Camp · Araucanía Andina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --k:#0D0D0B; --b:#1A2318; --m:#2E3D28; --t:#5C4A32;
+  --o:#C8A96E; --c:#EDE8DC; --n:#9BA89A; --w:#F5F2EC;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--k);color:var(--c);font-family:'Barlow',sans-serif;font-weight:300;line-height:1.65;overflow-x:hidden}
+
+/* ─── LANG ─── */
+.lang-toggle{position:fixed;top:26px;right:36px;z-index:200;display:flex;border:1px solid rgba(200,169,110,.3)}
+.lb{background:none;border:none;padding:7px 16px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--n);cursor:pointer;transition:all .2s}
+.lb.on{background:var(--o);color:var(--k)}
+.lb:hover:not(.on){color:var(--o)}
+
+/* ─── LANG SWITCH ─── */
+[data-es]{display:block}[data-en]{display:none}
+.en [data-es]{display:none}.en [data-en]{display:block}
+span[data-es],span[data-en]{display:inline}
+.en span[data-es]{display:none}.en span[data-en]{display:inline}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:22px 52px;display:flex;align-items:center;justify-content:space-between;transition:background .4s}
+nav.s{background:rgba(13,13,11,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(200,169,110,.1)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:32px}
+.wordmark{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;letter-spacing:4px;line-height:1;color:var(--w)}
+.wordmark em{color:var(--o);font-style:normal}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--n);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--o)}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:0 52px 88px;overflow:hidden}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 100%,rgba(46,61,40,.8) 0%,transparent 55%),radial-gradient(ellipse at 90% 5%,rgba(92,74,50,.2) 0%,transparent 50%),linear-gradient(to bottom,rgba(13,13,11,.2) 0%,rgba(13,13,11,.9) 100%);z-index:1}
+.hbg::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(88deg,transparent,transparent 90px,rgba(26,35,24,.13) 90px,rgba(26,35,24,.13) 91px);animation:sway 10s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(0) translateX(0)}to{transform:skewX(.35deg) translateX(4px)}}
+.hi{position:relative;z-index:2;max-width:960px}
+.eyebrow-hero{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:500;letter-spacing:5px;text-transform:uppercase;color:var(--o);display:flex;align-items:center;gap:16px;margin-bottom:28px;opacity:0;animation:up .9s ease .2s forwards}
+.eyebrow-hero::before{content:'';width:34px;height:1px;background:var(--o)}
+.h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(72px,11vw,150px);line-height:.87;letter-spacing:6px;text-transform:uppercase;color:var(--w);margin-bottom:10px;opacity:0;animation:up .9s ease .4s forwards}
+.h1 .gold{color:var(--o)}
+.h-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(20px,2.8vw,32px);color:var(--n);margin-bottom:56px;opacity:0;animation:up .9s ease .58s forwards}
+.h-stats{display:flex;gap:52px;margin-bottom:50px;opacity:0;animation:up .9s ease .72s forwards}
+.hs{display:flex;flex-direction:column;gap:4px}
+.hs-n{font-family:'Barlow Condensed',sans-serif;font-size:clamp(30px,4vw,50px);font-weight:700;color:var(--w);line-height:1}
+.hs-l{font-size:10px;font-weight:300;letter-spacing:2px;text-transform:uppercase;color:var(--n)}
+.h-actions{display:flex;gap:16px;opacity:0;animation:up .9s ease .88s forwards}
+.btn{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:4px;text-transform:uppercase;text-decoration:none;cursor:pointer;border:none;transition:all .28s}
+.btn-f{padding:17px 44px;background:var(--o);color:var(--k)}
+.btn-f:hover{background:var(--w);transform:translateY(-2px)}
+.btn-g{padding:16px 44px;border:1px solid rgba(200,169,110,.4);background:none;color:var(--o)}
+.btn-g:hover{border-color:var(--o);background:rgba(200,169,110,.07)}
+.scroll-hint{position:absolute;bottom:42px;right:52px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fi 1s ease 1.4s forwards}
+.scroll-line{width:1px;height:54px;background:linear-gradient(var(--o),transparent);animation:sp 2.2s ease-in-out infinite}
+@keyframes sp{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.scroll-lbl{font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--o);writing-mode:vertical-lr;opacity:.5}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+/* ─── LAYOUT HELPERS ─── */
+.w{max-width:1180px;margin:0 auto;padding:0 52px}
+.pad{padding-top:112px;padding-bottom:112px}
+.ey{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:500;letter-spacing:5px;text-transform:uppercase;color:var(--o);display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.ey::before{content:'';width:28px;height:1px;background:var(--o);opacity:.5}
+h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(38px,6vw,70px);letter-spacing:4px;text-transform:uppercase;line-height:.93;color:var(--w);margin-bottom:56px}
+.serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.8vw,34px);line-height:1.4;color:var(--w)}
+.body-p{font-size:15px;font-weight:300;line-height:1.95;color:var(--n);margin-top:28px}
+hr{border:none;border-top:1px solid rgba(200,169,110,.08)}
+
+/* ─── CONCEPT STRIP ─── */
+.concept{background:var(--b)}
+.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center}
+.mnums{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.mnum{padding:36px 28px;background:rgba(13,13,11,.5);border:1px solid rgba(200,169,110,.07);transition:border-color .3s}
+.mnum:hover{border-color:rgba(200,169,110,.3)}
+.mnum-v{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,4vw,50px);font-weight:700;color:var(--o);line-height:1;margin-bottom:7px}
+.mnum-l{font-size:12px;font-weight:300;color:var(--n)}
+
+/* ─── TERRITORIO ─── */
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:52px}
+.tc{padding:52px 44px;background:var(--b);position:relative;overflow:hidden;transition:background .3s}
+.tc:hover{background:var(--m)}
+.tc::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--o);transition:width .4s}
+.tc:hover::after{width:100%}
+.tc-icon{font-size:26px;margin-bottom:20px;display:block}
+.tc-title{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--w);margin-bottom:12px}
+.tc-text{font-size:14px;font-weight:300;line-height:1.85;color:var(--n)}
+
+/* ─── POETIC BAND ─── */
+.poetic{padding:88px 52px;position:relative;overflow:hidden;text-align:center}
+.poetic::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 48px,rgba(0,0,0,.025) 48px,rgba(0,0,0,.025) 49px)}
+.pt{font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,5vw,60px);font-weight:800;letter-spacing:5px;text-transform:uppercase;color:var(--w);margin-bottom:18px;position:relative}
+.ps{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,2.5vw,28px);font-weight:300;color:var(--c);line-height:1.5;position:relative}
+
+/* ─── PROGRAMA / ITINERARIO ─── */
+.itin-bg{background:var(--k)}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:52px}
+.day{background:var(--b);padding:40px 30px;border-top:2px solid transparent;transition:all .3s}
+.day:hover{background:var(--m);border-top-color:var(--o)}
+.d-num{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--o);margin-bottom:7px;opacity:.7}
+.d-name{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(18px,2vw,26px);color:var(--w);line-height:1.2;margin-bottom:18px}
+.d-kms{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:2px;color:var(--o);margin-bottom:18px}
+.d-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.d-list li{font-size:12px;font-weight:300;color:var(--n);line-height:1.5;padding-left:14px;position:relative}
+.d-list li::before{content:'—';position:absolute;left:0;color:var(--o);opacity:.35;font-size:9px;top:3px}
+.note{font-size:11px;font-style:italic;color:rgba(155,168,154,.4);letter-spacing:.5px;margin-top:18px}
+
+/* ─── INCLUYE ─── */
+.inc-bg{background:var(--b)}
+.inc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:52px}
+.ic{padding:40px 34px;background:rgba(13,13,11,.4);border:1px solid rgba(200,169,110,.07);transition:all .3s}
+.ic:hover{background:rgba(13,13,11,.7);border-color:rgba(200,169,110,.24)}
+.ic-n{font-family:'Barlow Condensed',sans-serif;font-size:38px;font-weight:700;color:rgba(200,169,110,.13);line-height:1;margin-bottom:14px}
+.ic-title{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--w);margin-bottom:9px}
+.ic-text{font-size:13px;font-weight:300;line-height:1.85;color:var(--n)}
+
+/* ─── EQUIPO ─── */
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:52px}
+.tcard{padding:44px 40px;background:var(--b);border:1px solid rgba(200,169,110,.08);transition:border-color .3s}
+.tcard:hover{border-color:rgba(200,169,110,.3)}
+.t-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--w);margin-bottom:7px}
+.t-role{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--o);margin-bottom:18px}
+.t-bio{font-size:13px;font-weight:300;line-height:1.85;color:var(--n)}
+
+/* ─── PRECIOS ─── */
+.price-bg{background:var(--k)}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:52px}
+.pc{padding:48px 38px;background:var(--b);border:1px solid rgba(200,169,110,.1);position:relative;transition:transform .3s}
+.pc:hover{transform:translateY(-4px)}
+.pc.feat{background:rgba(200,169,110,.07);border-color:rgba(200,169,110,.4)}
+.pc.sold{opacity:.4;pointer-events:none}
+.ptag{position:absolute;top:20px;right:20px;font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:4px 10px}
+.ptag.s{background:rgba(155,168,154,.12);color:var(--n)}
+.ptag.a{background:rgba(200,169,110,.18);color:var(--o)}
+.p-lbl{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--o);margin-bottom:16px;opacity:.8}
+.p-name{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;font-weight:300;color:var(--w);margin-bottom:24px;line-height:1.1}
+.p-val{font-family:'Barlow Condensed',sans-serif;font-size:clamp(30px,4vw,48px);font-weight:700;color:var(--w);line-height:1;margin-bottom:4px}
+.p-val.cross{text-decoration:line-through;opacity:.22;font-size:22px}
+.p-cur{font-size:12px;color:var(--n);margin-bottom:8px}
+.p-cupos{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;color:var(--n);margin-bottom:24px}
+.p-inc{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:32px}
+.p-inc li{font-size:12px;font-weight:300;color:var(--n);padding-left:17px;position:relative}
+.p-inc li::before{content:'✓';position:absolute;left:0;color:var(--o);font-size:10px}
+.merrell{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border:1px solid rgba(200,169,110,.2);margin-bottom:52px}
+.merrell span{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--n)}
+.merrell strong{color:var(--o)}
+
+/* ─── LLEGAR ─── */
+.llegar-bg{background:var(--b)}
+.llegar-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.map-btn{display:inline-flex;align-items:center;gap:12px;padding:16px 36px;border:1px solid rgba(200,169,110,.4);color:var(--o);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:4px;text-transform:uppercase;text-decoration:none;transition:all .3s;margin-top:32px}
+.map-btn:hover{background:rgba(200,169,110,.07);border-color:var(--o)}
+.map-embed{width:100%;aspect-ratio:4/3;border:none;filter:grayscale(1) brightness(.65);transition:filter .4s}
+.map-embed:hover{filter:grayscale(.4) brightness(.8)}
+
+/* ─── CTA FINAL ─── */
+.cta-bg{background:var(--b);padding:112px 52px;text-align:center;position:relative;overflow:hidden}
+.cta-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(200,169,110,.05) 0%,transparent 70%)}
+.cta-q{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(26px,4.5vw,50px);color:var(--w);line-height:1.3;max-width:680px;margin:0 auto 48px;position:relative}
+.cta-row{display:flex;justify-content:center;gap:52px;margin-bottom:52px;position:relative;flex-wrap:wrap}
+.cd{display:flex;flex-direction:column;align-items:center;gap:4px}
+.cd-v{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:var(--o);letter-spacing:2px}
+.cd-l{font-size:10px;font-weight:300;letter-spacing:3px;text-transform:uppercase;color:var(--n)}
+.cta-contact{margin-top:40px;font-size:13px;font-weight:300;color:var(--n);line-height:2.2;position:relative}
+.cta-contact a{color:var(--o);text-decoration:none;border-bottom:1px solid rgba(200,169,110,.25);transition:border-color .2s}
+.cta-contact a:hover{border-color:var(--o)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--k);border-top:1px solid rgba(200,169,110,.1);padding:48px 52px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+.f-brand{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--n)}
+.f-brand em{color:var(--o);font-style:normal}
+.f-sub{font-size:11px;color:rgba(155,168,154,.35);letter-spacing:1px;margin-top:5px}
+.f-links{display:flex;gap:24px}
+.f-links a{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:rgba(155,168,154,.5);text-decoration:none;transition:color .2s}
+.f-links a:hover{color:var(--o)}
+
+/* ─── REVEAL ─── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.rv.v{opacity:1;transform:translateY(0)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:880px){
+  nav{padding:18px 22px}.nav-links{display:none}
+  .hero{padding:0 22px 80px}.w{padding:0 22px}
+  .concept-grid,.tg,.team-grid,.llegar-inner{grid-template-columns:1fr;gap:40px}
+  .days{grid-template-columns:1fr 1fr}.inc-grid{grid-template-columns:1fr 1fr}.pg{grid-template-columns:1fr}
+  .poetic{padding:64px 22px}.cta-bg{padding:72px 22px}
+  footer{padding:36px 22px;flex-direction:column;align-items:flex-start}
+  .lang-toggle{top:16px;right:16px}
+  .h-stats{gap:24px;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- LANG TOGGLE -->
+<div class="lang-toggle">
+  <button class="lb on" id="b-es" onclick="L('es')">ES</button>
+  <button class="lb"    id="b-en" onclick="L('en')">EN</button>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <svg viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="40,160 100,58 130,108 90,160" fill="#1A2318" stroke="#C8A96E" stroke-width="2"/>
+      <polygon points="78,160 140,18 202,160" fill="#0D0D0B" stroke="#C8A96E" stroke-width="2"/>
+      <polygon points="130,160 172,72 212,160" fill="#2E3D28" stroke="#C8A96E" stroke-width="1.5"/>
+      <circle cx="67" cy="94" r="10" fill="none" stroke="#C8A96E" stroke-width="1.2"/>
+      <circle cx="71" cy="92" r="6.5" fill="#0D0D0B"/>
+      <line x1="140" y1="140" x2="140" y2="108" stroke="#C8A96E" stroke-width="1.5"/>
+      <line x1="127" y1="136" x2="153" y2="136" stroke="#C8A96E" stroke-width="1.4"/>
+      <line x1="129" y1="130" x2="151" y2="130" stroke="#C8A96E" stroke-width="1.3"/>
+      <line x1="131" y1="124" x2="149" y2="124" stroke="#C8A96E" stroke-width="1.2"/>
+      <line x1="133" y1="118" x2="147" y2="118" stroke="#C8A96E" stroke-width="1.1"/>
+      <line x1="135" y1="112" x2="145" y2="112" stroke="#C8A96E" stroke-width="1"/>
+      <text x="185" y="107" font-size="9" fill="#C8A96E" opacity=".6">★</text>
+      <text x="193" y="122" font-size="15" fill="#C8A96E" opacity=".45">☽</text>
+    </svg>
+    <div class="wordmark">NATIVO<br><em>CAMP</em></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#territorio" data-es>Territorio</a><a href="#territorio" data-en>Territory</a></li>
+    <li><a href="#programa"   data-es>Programa</a>  <a href="#programa"   data-en>Programme</a></li>
+    <li><a href="#incluye"    data-es>Incluye</a>    <a href="#incluye"    data-en>Includes</a></li>
+    <li><a href="#precios"    data-es>Inscripción</a><a href="#precios"    data-en>Register</a></li>
+    <li><a href="#llegar"     data-es>Cómo llegar</a><a href="#llegar"    data-en>How to get here</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="hero">
+  <div class="hbg"></div>
+  <div class="hi">
+    <div class="eyebrow-hero">
+      <span data-es>Araucanía Andina · Chile · Abril 2026</span>
+      <span data-en>Araucanía Andina · Chile · April 2026</span>
+    </div>
+    <div class="h1">NATIVO<br><span class="gold">CAMP</span></div>
+    <div class="h-sub">
+      <span data-es>Trafampulli Trail Camp · by Merrell</span>
+      <span data-en>Trafampulli Trail Camp · by Merrell</span>
+    </div>
+    <div class="h-stats">
+      <div class="hs">
+        <div class="hs-n">800</div>
+        <div class="hs-l" data-es>hectáreas nativas</div>
+        <div class="hs-l" data-en>native hectares</div>
+      </div>
+      <div class="hs">
+        <div class="hs-n">15–18</div>
+        <div class="hs-l" data-es>enero 2026</div>
+        <div class="hs-l" data-en>january 2026</div>
+      </div>
+      <div class="hs">
+        <div class="hs-n">15</div>
+        <div class="hs-l" data-es>cupos</div>
+        <div class="hs-l" data-en>spots</div>
+      </div>
+      <div class="hs">
+        <div class="hs-n">40+</div>
+        <div class="hs-l" data-es>km acumulados</div>
+        <div class="hs-l" data-en>km on trail</div>
+      </div>
+    </div>
+    <div class="h-actions">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfWrZHwvLzSVZClnLayWq6pyzu7DTFbF9Y2jv3_I1b-zoATeQ/viewform" target="_blank" class="btn btn-f">
+        <span data-es>Inscríbete</span>
+        <span data-en>Register now</span>
+      </a>
+      <a href="#programa" class="btn btn-g">
+        <span data-es>Ver programa</span>
+        <span data-en>View programme</span>
+      </a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="scroll-lbl">scroll</span>
+  </div>
+</section>
+
+<!-- ══════════════════ CONCEPTO ══════════════════ -->
+<div class="concept">
+  <div class="w pad">
+    <div class="concept-grid">
+      <div>
+        <div class="ey" data-es>Quiénes somos</div>
+        <div class="ey" data-en>Who we are</div>
+        <div class="serif" data-es>"Somos un concepto de experiencias de deportes outdoor."</div>
+        <div class="serif" data-en>"We are a concept in outdoor sports experiences."</div>
+        <p class="body-p" data-es>En NATIVO CAMP diseñamos experiencias outdoor de alto nivel. Como deportistas y productores especializados, fusionamos nuestro conocimiento técnico con la pasión por el deporte y la montaña para ofrecer eventos seguros, desafiantes y memorables.</p>
+        <p class="body-p" data-en>At NATIVO CAMP we design high-level outdoor experiences. As specialist athletes and producers, we fuse our technical expertise with a passion for sport and the mountains to deliver safe, challenging and memorable events.</p>
+      </div>
+      <div class="mnums">
+        <div class="mnum rv">
+          <div class="mnum-v">800</div>
+          <div class="mnum-l" data-es>hectáreas bosque nativo privado</div>
+          <div class="mnum-l" data-en>hectares private native forest</div>
+        </div>
+        <div class="mnum rv">
+          <div class="mnum-v">30+</div>
+          <div class="mnum-l" data-es>km de senderos exclusivos</div>
+          <div class="mnum-l" data-en>km of exclusive trails</div>
+        </div>
+        <div class="mnum rv">
+          <div class="mnum-v">15</div>
+          <div class="mnum-l" data-es>cupos por edición</div>
+          <div class="mnum-l" data-en>spots per edition</div>
+        </div>
+        <div class="mnum rv">
+          <div class="mnum-v">2.000+</div>
+          <div class="mnum-l" data-es>m D+ en 3 salidas</div>
+          <div class="mnum-l" data-en>m elevation in 3 trails</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ TERRITORIO ══════════════════ -->
+<section id="territorio">
+  <div class="w pad">
+    <div class="ey" data-es>El lugar</div>
+    <div class="ey" data-en>The place</div>
+    <h2 data-es>Fundo San Francisco<br>de Los Andes</h2>
+    <h2 data-en>Fundo San Francisco<br>de Los Andes</h2>
+    <div class="tg">
+      <div class="tc rv">
+        <span class="tc-icon">🌲</span>
+        <div class="tc-title" data-es>Reserva Natural Privada</div>
+        <div class="tc-title" data-en>Private Nature Reserve</div>
+        <div class="tc-text" data-es>Ubicado a orillas del Lago Caburgua, en la Región de la Araucanía. 800 hectáreas de bosque nativo con bosques centenarios de robles y coigües, cascadas, lagunas y el río Trafampulli.</div>
+        <div class="tc-text" data-en>Located on the shores of Lake Caburgua, Araucanía Region. 800 hectares of native forest with ancient oak and coigüe trees, waterfalls, lagoons and the Trafampulli River.</div>
+      </div>
+      <div class="tc rv">
+        <span class="tc-icon">🏡</span>
+        <div class="tc-title" data-es>Base Camp — Las rutas nacen aquí</div>
+        <div class="tc-title" data-en>Base Camp — Trails start here</div>
+        <div class="tc-text" data-es>La Casona San Francisco de los Andes es el núcleo. Todas las rutas parten y terminan en el mismo lugar. No hay traslado al trail — el bosque empieza donde termina el desayuno.</div>
+        <div class="tc-text" data-en>Casona San Francisco de los Andes is the hub. Every trail starts and ends here. No shuttle to the trailhead — the forest begins where breakfast ends.</div>
+      </div>
+      <div class="tc rv">
+        <span class="tc-icon">🦎</span>
+        <div class="tc-title" data-es>Biodiversidad Única</div>
+        <div class="tc-title" data-en>Unique Biodiversity</div>
+        <div class="tc-text" data-es>Más de 30 kilómetros de rutas con diversos niveles de dificultad. Un entorno impoluto con vertientes de agua cristalina y fauna autóctona. Perfecto para trail running, senderismo y ciclismo de montaña.</div>
+        <div class="tc-text" data-en>Over 30 kilometres of trails at various difficulty levels. A pristine environment with crystal-clear streams and indigenous wildlife. Perfect for trail running, hiking and mountain biking.</div>
+      </div>
+      <div class="tc rv">
+        <span class="tc-icon">♨️</span>
+        <div class="tc-title" data-es>Hot Tub · Termas · Lago</div>
+        <div class="tc-title" data-en>Hot Tub · Springs · Lake</div>
+        <div class="tc-text" data-es>Tinaja caliente cada noche. Natación en el Lago Caburgua. Visita a las Termas de San Sebastián. Parque Nacional Huerquehue con la Laguna Pehuén. Recuperación real en entorno real.</div>
+        <div class="tc-text" data-en>Hot tub every night. Open water swimming in Lake Caburgua. Visit to San Sebastián Hot Springs. Huerquehue National Park with Pehuén Lake. Real recovery in a real environment.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ POETIC 1 — QUEBRADA DEL HUELÉN ══════════════════ -->
+<div class="poetic" style="background:var(--m);">
+  <div class="pt" data-es>Quebrada del Huelén</div>
+  <div class="pt" data-en>Quebrada del Huelén</div>
+  <div class="ps" data-es>Una subida en la selva Araucana.</div>
+  <div class="ps" data-en>A climb through the Araucanian forest.</div>
+</div>
+
+<!-- ══════════════════ PROGRAMA ══════════════════ -->
+<div class="itin-bg pad" id="programa">
+  <div class="w">
+    <div class="ey" data-es>Programa "Trafampulli" · Abril 2026</div>
+    <div class="ey" data-en>Programme "Trafampulli" · April 2026</div>
+    <h2 data-es>4 Días en el Bosque</h2>
+    <h2 data-en>4 Days in the Forest</h2>
+
+    <div class="days">
+
+      <!-- DÍA 1 -->
+      <div class="day rv">
+        <div class="d-num" data-es>Día 1 · Miércoles 16 Abril</div>
+        <div class="d-num" data-en>Day 1 · Wednesday Apr 16</div>
+        <div class="d-name" data-es>"El Reconocimiento"</div>
+        <div class="d-name" data-en>"The Reconnaissance"</div>
+        <div class="d-kms">12 km · 400 m D+</div>
+        <ul class="d-list">
+          <li data-es>7:00 Desayuno campestre</li>
+          <li data-en>7:00 Countryside breakfast</li>
+          <li data-es>8:00 Briefing de bienvenida</li>
+          <li data-en>8:00 Welcome briefing</li>
+          <li data-es>9:30 Salida a ruta Trail Running</li>
+          <li data-en>9:30 Trail running departure</li>
+          <li data-es>12:00 Fin de ruta</li>
+          <li data-en>12:00 End of route</li>
+          <li data-es>13:00 Almuerzo en Casona</li>
+          <li data-en>13:00 Lunch at the lodge</li>
+          <li data-es>15:00 Visita al Lago Caburgua</li>
+          <li data-en>15:00 Visit to Lake Caburgua</li>
+          <li data-es>18:00 Charla: "Navegación en montaña" — Tito Nazar</li>
+          <li data-en>18:00 Talk: "Mountain navigation" — Tito Nazar</li>
+          <li data-es>21:00 Fogata y comunidad</li>
+          <li data-en>21:00 Bonfire & community</li>
+        </ul>
+      </div>
+
+      <!-- DÍA 2 -->
+      <div class="day rv">
+        <div class="d-num" data-es>Día 2 · Jueves 17 Abril</div>
+        <div class="d-num" data-en>Day 2 · Thursday Apr 17</div>
+        <div class="d-name" data-es>"Buscando Agua"</div>
+        <div class="d-name" data-en>"Searching for Water"</div>
+        <div class="d-kms">16.5 km · 1.000 m D+</div>
+        <ul class="d-list">
+          <li data-es>7:00 Desayuno campestre</li>
+          <li data-en>7:00 Countryside breakfast</li>
+          <li data-es>8:00 Briefing de bienvenida</li>
+          <li data-en>8:00 Welcome briefing</li>
+          <li data-es>9:00 Descripción actividad deportiva</li>
+          <li data-en>9:00 Activity briefing</li>
+          <li data-es>9:30 Salida a ruta Trail Running</li>
+          <li data-en>9:30 Trail running departure</li>
+          <li data-es>12:00 Fin de ruta</li>
+          <li data-en>12:00 End of route</li>
+          <li data-es>12:15 Descanso y aseo</li>
+          <li data-en>12:15 Rest & freshen up</li>
+          <li data-es>13:00–14:00 Almuerzo en Casona</li>
+          <li data-en>13:00–14:00 Lunch at the lodge</li>
+          <li data-es>15:00 Break y descanso</li>
+          <li data-en>15:00 Break & rest</li>
+          <li data-es>17:00 Natación aguas abiertas — Lago Caburgua</li>
+          <li data-en>17:00 Open water swimming — Lake Caburgua</li>
+          <li data-es>20:00 Cena</li>
+          <li data-en>20:00 Dinner</li>
+          <li data-es>21:00 Fogata y comunidad</li>
+          <li data-en>21:00 Bonfire & community</li>
+        </ul>
+      </div>
+
+      <!-- DÍA 3 -->
+      <div class="day rv">
+        <div class="d-num" data-es>Día 3 · Viernes 18 Abril</div>
+        <div class="d-num" data-en>Day 3 · Friday Apr 18</div>
+        <div class="d-name" data-es>"Bastones"</div>
+        <div class="d-name" data-en>"Poles Technique"</div>
+        <div class="d-kms">17 km · 1.000 m D+</div>
+        <ul class="d-list">
+          <li data-es>7:00 Desayuno campestre</li>
+          <li data-en>7:00 Countryside breakfast</li>
+          <li data-es>8:30 Descripción actividad deportiva</li>
+          <li data-en>8:30 Activity briefing</li>
+          <li data-es>9:00 Salida — sesión teórica/práctica bastones en ruta</li>
+          <li data-en>9:00 Departure — theory/practice poles technique on trail</li>
+          <li data-es>12:30 Fin de ruta</li>
+          <li data-en>12:30 End of route</li>
+          <li data-es>12:45 Descanso y aseo</li>
+          <li data-en>12:45 Rest & freshen up</li>
+          <li data-es>13:00 Almuerzo en Casona</li>
+          <li data-en>13:00 Lunch at the lodge</li>
+          <li data-es>15:00 Visita al río Trafampulli</li>
+          <li data-en>15:00 Trafampulli River visit</li>
+          <li data-es>17:00 Esparcimiento y descanso</li>
+          <li data-en>17:00 Leisure & rest</li>
+          <li data-es>18:00 Charla: "Kit de emergencia y botiquín de montaña" — Valerie Aguilar, enfermera de montaña, montañista y trail runner</li>
+          <li data-en>18:00 Talk: "Emergency kit & mountain first aid" — Valerie Aguilar, mountain nurse, alpinist and trail runner</li>
+          <li data-es>19:30 Cena</li>
+          <li data-en>19:30 Dinner</li>
+          <li data-es>21:00 Fogata y comunidad</li>
+          <li data-en>21:00 Bonfire & community</li>
+        </ul>
+      </div>
+
+      <!-- DÍA 4 -->
+      <div class="day rv">
+        <div class="d-num" data-es>Día 4 · Sábado 19 Abril</div>
+        <div class="d-num" data-en>Day 4 · Saturday Apr 19</div>
+        <div class="d-name" data-es>"Laguna Pehuén y Termas de San Sebastián"</div>
+        <div class="d-name" data-en>"Pehuén Lake & San Sebastián Springs"</div>
+        <div class="d-kms">12 km · 1.000 m D+ · P.N. Huerquehue</div>
+        <ul class="d-list">
+          <li data-es>7:00 Desayuno campestre</li>
+          <li data-en>7:00 Countryside breakfast</li>
+          <li data-es>8:00 Descripción actividad deportiva</li>
+          <li data-en>8:00 Activity briefing</li>
+          <li data-es>Salida en Van a Termas de San Sebastián</li>
+          <li data-en>Van departure to San Sebastián Springs</li>
+          <li data-es>9:00 Trail Running — Laguna Pehuén, P.N. Huerquehue</li>
+          <li data-en>9:00 Trail Running — Pehuén Lake, Huerquehue N.P.</li>
+          <li data-es>14:00 Fin de ruta</li>
+          <li data-en>14:00 End of route</li>
+          <li data-es>14:30 Almuerzo en Termas de San Sebastián</li>
+          <li data-en>14:30 Lunch at San Sebastián Springs</li>
+          <li data-es>15:30 Esparcimiento en Termas de San Sebastián</li>
+          <li data-en>15:30 Leisure at San Sebastián Springs</li>
+          <li data-es>19:30 Vuelta al Fundo San Francisco</li>
+          <li data-en>19:30 Return to Fundo San Francisco</li>
+          <li data-es>20:00 Asado al palo + cierre final del camp</li>
+          <li data-en>20:00 Open-fire asado + final closing</li>
+        </ul>
+      </div>
+
+    </div><!-- /days -->
+    <p class="note" data-es>* Los horarios propuestos están sujetos a cambios.</p>
+    <p class="note" data-en>* Proposed schedules are subject to change.</p>
+  </div>
+</div>
+
+<!-- ══════════════════ POETIC 2 — EL BOSQUE VIEJO ══════════════════ -->
+<div class="poetic" style="background:var(--t);">
+  <div class="pt" data-es>El Bosque Viejo</div>
+  <div class="pt" data-en>The Old Forest</div>
+  <div class="ps" data-es>Sumérgete en la sinfonía de las hojas.</div>
+  <div class="ps" data-en>Immerse yourself in the symphony of leaves.</div>
+</div>
+
+<!-- ══════════════════ INCLUYE ══════════════════ -->
+<div class="inc-bg pad" id="incluye">
+  <div class="w">
+    <div class="ey" data-es>Todo incluido</div>
+    <div class="ey" data-en>All included</div>
+    <h2 data-es>Qué incluye</h2>
+    <h2 data-en>What's included</h2>
+    <div class="inc-grid">
+      <div class="ic rv">
+        <div class="ic-n">01</div>
+        <div class="ic-title" data-es>Alojamiento</div>
+        <div class="ic-title" data-en>Accommodation</div>
+        <div class="ic-text" data-es>3 noches en Casona San Francisco de los Andes con habitaciones cómodas y servicios básicos.</div>
+        <div class="ic-text" data-en>3 nights at Casona San Francisco de los Andes with comfortable rooms and basic amenities.</div>
+      </div>
+      <div class="ic rv">
+        <div class="ic-n">02</div>
+        <div class="ic-title" data-es>3 Comidas Diarias</div>
+        <div class="ic-title" data-en>3 Daily Meals</div>
+        <div class="ic-text" data-es>Desayuno campestre, almuerzo y cena todos los días del camp.</div>
+        <div class="ic-text" data-en>Countryside breakfast, lunch and dinner every day of the camp.</div>
+      </div>
+      <div class="ic rv">
+        <div class="ic-n">03</div>
+        <div class="ic-title" data-es>Hot Tub · Tinaja Caliente</div>
+        <div class="ic-title" data-en>Hot Tub · Tinaja</div>
+        <div class="ic-text" data-es>Tinaja caliente de madera incluida. Ritual de recuperación nocturna después de cada jornada en el bosque.</div>
+        <div class="ic-text" data-en>Wood-fired hot tub included. A nightly recovery ritual after each day on the trails.</div>
+      </div>
+      <div class="ic rv">
+        <div class="ic-n">04</div>
+        <div class="ic-title" data-es>Entrenamiento</div>
+        <div class="ic-title" data-en>Training</div>
+        <div class="ic-text" data-es>3 salidas de Trail Running con más de 40 km acumulados y más de 2.000 metros de desnivel positivo.</div>
+        <div class="ic-text" data-en>3 trail running routes with over 40 km accumulated and 2,000+ metres of elevation gain.</div>
+      </div>
+      <div class="ic rv">
+        <div class="ic-n">05</div>
+        <div class="ic-title" data-es>Esparcimiento</div>
+        <div class="ic-title" data-en>Excursions</div>
+        <div class="ic-text" data-es>Visitas al Lago Caburgua (natación aguas abiertas), Termas de San Sebastián y Parque Nacional Huerquehue.</div>
+        <div class="ic-text" data-en>Visits to Lake Caburgua (open water swimming), San Sebastián Hot Springs and Huerquehue National Park.</div>
+      </div>
+      <div class="ic rv">
+        <div class="ic-n">06</div>
+        <div class="ic-title" data-es>Charlas Técnicas</div>
+        <div class="ic-title" data-en>Technical Talks</div>
+        <div class="ic-text" data-es>Charlas técnicas y conversatorios con expertos en medicina de montaña, uso de bastones y más.</div>
+        <div class="ic-text" data-en>Expert talks and workshops on mountain medicine, pole technique and more.</div>
+      </div>
+      <div class="ic rv">
+        <div class="ic-n">07</div>
+        <div class="ic-title" data-es>Kit del Corredor/a</div>
+        <div class="ic-title" data-en>Runner's Kit</div>
+        <div class="ic-text" data-es>Productos locales y souvenirs para recordar tu experiencia en la Araucanía Andina.</div>
+        <div class="ic-text" data-en>Local products and souvenirs to remember your experience in the Andean Araucanía.</div>
+      </div>
+      <div class="ic rv">
+        <div class="ic-n">08</div>
+        <div class="ic-title" data-es>Fotografía Profesional</div>
+        <div class="ic-title" data-en>Professional Photography</div>
+        <div class="ic-text" data-es>Contenido visual personalizado post evento. Fotos y videos que documentan tu experiencia en el bosque nativo.</div>
+        <div class="ic-text" data-en>Personalized visual content post-event. Photos and videos documenting your experience in the native forest.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ══════════════════ EQUIPO ══════════════════ -->
+<section>
+  <div class="w pad">
+    <div class="ey" data-es>Quiénes somos</div>
+    <div class="ey" data-en>Who we are</div>
+    <h2 data-es>El Equipo</h2>
+    <h2 data-en>The Team</h2>
+    <div class="team-grid">
+      <div class="tcard rv">
+        <div class="t-name">Bastián Nordenflycht Holzapfel</div>
+        <div class="t-role" data-es>Fundador · Corredor de Montaña · Entrenador de Alto Rendimiento</div>
+        <div class="t-role" data-en>Founder · Mountain Runner · High-Performance Coach</div>
+        <div class="t-bio" data-es>Destacado deportista de alto rendimiento con importantes logros a nivel nacional e internacional. Entrenador de alto rendimiento, corredor de montaña y productor de eventos deportivos.</div>
+        <div class="t-bio" data-en>Renowned high-performance athlete with major national and international achievements. High-performance coach, mountain runner and sports event producer.</div>
+      </div>
+      <div class="tcard rv">
+        <div class="t-name">Juan Pablo Ramírez "Patón"</div>
+        <div class="t-role" data-es>Co-Fundador · Productor de Eventos · Ingeniero</div>
+        <div class="t-role" data-en>Co-Founder · Event Producer · Engineer</div>
+        <div class="t-bio" data-es>Ingeniero y experimentado productor de eventos deportivos. Productor general del Circuito IRONMAN de Pucón. Deportista de alto rendimiento apasionado por los deportes al aire libre.</div>
+        <div class="t-bio" data-en>Engineer and experienced sports event producer. General producer of the Pucón IRONMAN Circuit. High-performance athlete passionate about outdoor sports.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- ══════════════════ PRECIOS ══════════════════ -->
+<div class="price-bg pad" id="precios">
+  <div class="w">
+    <div class="merrell">
+      <span data-es>Partner oficial · <strong>Merrell</strong> · Trafampulli Trail Camp Abril 2026</span>
+      <span data-en>Official partner · <strong>Merrell</strong> · Trafampulli Trail Camp May 2025</span>
+    </div>
+    <div class="ey" data-es>Abril 2026 · 15 cupos totales</div>
+    <div class="ey" data-en>April 2026 · 15 total spots</div>
+    <h2 data-es>Precios &<br>Inscripción</h2>
+    <h2 data-en>Pricing &<br>Registration</h2>
+    <div class="pg">
+
+      <!-- PREVENTA 1 — AGOTADO -->
+      <div class="pc sold rv">
+        <span class="ptag s" data-es>Agotado</span>
+        <span class="ptag s" data-en>Sold out</span>
+        <div class="p-lbl" data-es>Preventa 1</div>
+        <div class="p-lbl" data-en>Early Bird 1</div>
+        <div class="p-name" data-es>Precio<br>Pre-venta</div>
+        <div class="p-name" data-en>Early<br>Bird Price</div>
+        <div class="p-val cross">$360.000</div>
+        <div class="p-cur">CLP</div>
+        <div class="p-cupos" data-es>5 cupos — AGOTADO</div>
+        <div class="p-cupos" data-en>5 spots — SOLD OUT</div>
+      </div>
+
+      <!-- PREVENTA 2 — DISPONIBLE -->
+      <div class="pc feat rv">
+        <span class="ptag a" data-es>Disponible</span>
+        <span class="ptag a" data-en>Available</span>
+        <div class="p-lbl" data-es>Preventa 2</div>
+        <div class="p-lbl" data-en>Early Bird 2</div>
+        <div class="p-name" data-es>Precio<br>Pre-venta</div>
+        <div class="p-name" data-en>Pre-sale<br>Price</div>
+        <div class="p-val">$390.000</div>
+        <div class="p-cur">CLP</div>
+        <div class="p-cupos" data-es>5 cupos disponibles</div>
+        <div class="p-cupos" data-en>5 spots available</div>
+        <ul class="p-inc">
+          <li data-es>Alojamiento 3 noches en Casona</li>
+          <li data-en>3 nights accommodation at lodge</li>
+          <li data-es>3 comidas diarias (desayuno, almuerzo, cena)</li>
+          <li data-en>3 daily meals (breakfast, lunch, dinner)</li>
+          <li data-es>Hot Tub · Tinaja caliente incluida</li>
+          <li data-en>Hot Tub included every night</li>
+          <li data-es>3 rutas de Trail Running (40+ km · 2.000+ m D+)</li>
+          <li data-en>3 trail routes (40+ km · 2,000+ m elevation)</li>
+          <li data-es>Lago Caburgua · Termas · Huerquehue</li>
+          <li data-en>Lake Caburgua · Hot Springs · Huerquehue</li>
+          <li data-es>Charlas técnicas y conversatorios</li>
+          <li data-en>Technical talks & workshops</li>
+          <li data-es>Kit del corredor/a + souvenirs locales</li>
+          <li data-en>Runner's kit + local souvenirs</li>
+          <li data-es>Fotografía profesional post evento</li>
+          <li data-en>Professional photography post-event</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfWrZHwvLzSVZClnLayWq6pyzu7DTFbF9Y2jv3_I1b-zoATeQ/viewform" target="_blank" class="btn btn-f" style="display:block;text-align:center;text-decoration:none">
+          <span data-es>¡Inscríbete!</span>
+          <span data-en>Register now!</span>
+        </a>
+      </div>
+
+      <!-- NORMAL -->
+      <div class="pc rv">
+        <div class="p-lbl" data-es>Precio Normal</div>
+        <div class="p-lbl" data-en>Regular Price</div>
+        <div class="p-name" data-es>Precio<br>Regular</div>
+        <div class="p-name" data-en>Regular<br>Price</div>
+        <div class="p-val">$450.000</div>
+        <div class="p-cur">CLP</div>
+        <div class="p-cupos" data-es>5 cupos disponibles</div>
+        <div class="p-cupos" data-en>5 spots available</div>
+        <p style="font-size:13px;font-weight:300;color:var(--n);line-height:1.85;margin-bottom:30px" data-es>Mismos beneficios que preventa. Pago a través de plataforma Mercado Pago.</p>
+        <p style="font-size:13px;font-weight:300;color:var(--n);line-height:1.85;margin-bottom:30px" data-en>Same benefits as pre-sale. Payment via Mercado Pago platform.</p>
+        <a href="mailto:contacto@trailingcamp.com" class="btn btn-g" style="display:block;text-align:center;text-decoration:none">
+          <span data-es>Consultar</span>
+          <span data-en>Enquire</span>
+        </a>
+      </div>
+
+    </div>
+    <div style="margin-top:2px;padding:36px 40px;background:var(--b);border:1px solid rgba(200,169,110,.14)">
+      <div class="ey" style="margin-bottom:10px" data-es>Descuentos para equipos y clubs</div>
+      <div class="ey" style="margin-bottom:10px" data-en>Team & club discounts</div>
+      <p style="font-size:14px;font-weight:300;color:var(--n);line-height:1.85" data-es>Consulta por descuentos especiales para grupos, equipos y clubs de trail running. Escríbenos a <a href="mailto:contacto@trailingcamp.com" style="color:var(--o);text-decoration:none;border-bottom:1px solid rgba(200,169,110,.3)">contacto@trailingcamp.com</a> o directamente por WhatsApp.</p>
+      <p style="font-size:14px;font-weight:300;color:var(--n);line-height:1.85" data-en>Ask about special discounts for groups, teams and trail running clubs. Write to <a href="mailto:contacto@trailingcamp.com" style="color:var(--o);text-decoration:none;border-bottom:1px solid rgba(200,169,110,.3)">contacto@trailingcamp.com</a> or directly via WhatsApp.</p>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ══════════════════ CÓMO LLEGAR ══════════════════ -->
+<div class="llegar-bg pad" id="llegar">
+  <div class="w">
+    <div class="llegar-inner">
+      <div>
+        <div class="ey" data-es>Ubicación</div>
+        <div class="ey" data-en>Location</div>
+        <h2 data-es>¿Cómo<br>Llegar?</h2>
+        <h2 data-en>How to<br>Get Here</h2>
+        <p class="body-p" data-es>Fundo San Francisco de los Andes, desembocadura del Río Trafampulli en el Lago Caburgua. Araucanía Andina, Chile.</p>
+        <p class="body-p" data-en>Fundo San Francisco de los Andes, at the mouth of the Trafampulli River where it meets Lake Caburgua. Andean Araucanía, Chile.</p>
+        <p style="font-size:13px;font-weight:300;color:var(--n);margin-top:8px;letter-spacing:1px">39°03'34.7"S · 71°48'45.0"W</p>
+        <a href="https://maps.app.goo.gl/AV4ZLUCSxZMvtc4g6" target="_blank" class="map-btn">
+          <span data-es>Abrir mapa</span>
+          <span data-en>Open map</span>
+          <span style="font-size:16px">→</span>
+        </a>
+      </div>
+      <iframe class="map-embed rv"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022!2d-71.806!3d-39.059!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9614d6c4e3c5c4b3%3A0x0!2sFundo+San+Francisco+de+los+Andes!5e0!3m2!1ses!2scl!4v1"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CTA FINAL ══════════════════ -->
+<div class="cta-bg">
+  <div class="cta-q" data-es>"El bosque no es el escenario.<br>Es el punto de partida."</div>
+  <div class="cta-q" data-en>"The forest is not the backdrop.<br>It's where everything begins."</div>
+  <div class="cta-row">
+    <div class="cd">
+      <span class="cd-v" data-es>16–19 Abril</span>
+      <span class="cd-v" data-en>Apr 16–19</span>
+      <span class="cd-l">2026</span>
+    </div>
+    <div class="cd">
+      <span class="cd-v">15</span>
+      <span class="cd-l" data-es>cupos totales</span>
+      <span class="cd-l" data-en>total spots</span>
+    </div>
+    <div class="cd">
+      <span class="cd-v">39°03'S</span>
+      <span class="cd-l" data-es>Araucanía Andina</span>
+      <span class="cd-l" data-en>Andean Araucanía</span>
+    </div>
+  </div>
+  <a href="https://wa.me/56935436585" target="_blank" class="btn btn-f" style="position:relative">
+    <span data-es>Envíanos un mensaje</span>
+    <span data-en>Send us a message</span>
+  </a>
+  <div class="cta-contact">
+    <a href="https://wa.me/56935436585">+56 9 3543 6585</a><br>
+    <a href="mailto:contacto@trailingcamp.com">contacto@trailingcamp.com</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="f-brand">NATIVO <em>CAMP</em></div>
+    <div class="f-sub">Fundo San Francisco de los Andes · Lago Caburgua · Araucanía, Chile</div>
+  </div>
+  <div style="font-size:11px;color:rgba(155,168,154,.3);letter-spacing:1px">39°03'34.7"S · 71°48'45.0"W</div>
+  <div class="f-links">
+    <a href="https://wa.me/56935436585">WhatsApp</a>
+    <a href="mailto:contacto@trailingcamp.com">Email</a>
+    <a href="https://instagram.com/trailingcamp">Instagram</a>
+    <a href="https://maps.app.goo.gl/AV4ZLUCSxZMvtc4g6">Mapa</a>
+  </div>
+</footer>
+
